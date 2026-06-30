@@ -21,16 +21,16 @@ is_maintenance_mode = False
 
 
 
-
 # ------- API CONFIG --------
 
 
 app.secret_key = 'cn9m89tyy3b789vryn0v9gybhm98vyc097tng' # highly encourage you to change this.
 
-app.config['MYSQL_HOST'] = 'localhost' # mysql hostname ex: localhost or 293.423.562.52
-app.config['MYSQL_USER'] = 'root' # mysql login username
-app.config['MYSQL_PASSWORD'] = 'tuff' # mysql login password
-app.config['MYSQL_DB'] = 'lucya' # mysql database where its supposed be the tables you inserted before.
+# Use Railway environment variables for MySQL connection
+app.config['MYSQL_HOST'] = os.environ.get('MYSQLHOST', 'localhost')
+app.config['MYSQL_USER'] = os.environ.get('MYSQLUSER', 'root')
+app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQLPASSWORD', '')
+app.config['MYSQL_DB'] = os.environ.get('MYSQLDATABASE', 'railway')
 
 # Intialize MySQL
 mysql = MySQL(app)
@@ -44,7 +44,6 @@ import server_scripts.database_lib as dbhandlerlib
 import server_scripts.web_api
 
 # ===== MAIN INCLUDE END
-
 
 
 
@@ -184,11 +183,6 @@ def groups():
     
     return redirect(url_for('login'))
 # =========================================================
-
-
-
-
-
 
 
 
