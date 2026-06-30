@@ -25,10 +25,10 @@ is_maintenance_mode = False
 
 app.secret_key = 'cn9m89tyy3b789vryn0v9gybhm98vyc097tng' # highly encourage you to change this.
 
-app.config['MYSQL_HOST'] = '' # mysql hostname ex: localhost or 293.423.562.52
-app.config['MYSQL_USER'] = '' # mysql login username
-app.config['MYSQL_PASSWORD'] = '' # mysql login password
-app.config['MYSQL_DB'] = '' # mysql database where its supposed be the tables you inserted before.
+app.config['MYSQL_HOST'] = 'localhost' # mysql hostname ex: localhost or 293.423.562.52
+app.config['MYSQL_USER'] = 'root' # mysql login username
+app.config['MYSQL_PASSWORD'] = 'tuff' # mysql login password
+app.config['MYSQL_DB'] = 'lucya' # mysql database where its supposed be the tables you inserted before.
 
 # Intialize MySQL
 mysql = MySQL(app)
@@ -355,4 +355,4 @@ def oldregister():
 
 
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=app_port)
+    app.run(host='127.0.0.1', port=8080)
