@@ -1,0 +1,2 @@
+[build]
+buildAptPackages = "default-libmysqlclient-dev pkg-config"

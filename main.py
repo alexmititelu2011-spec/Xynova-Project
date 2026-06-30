@@ -3,7 +3,9 @@ from flask_mysqldb import MySQL
 import MySQLdb.cursors
 import re
 import json
+import os
 import psutil
+
 
 app = Flask(__name__)
 
@@ -355,4 +357,5 @@ def oldregister():
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=8080)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 8080)))
+
